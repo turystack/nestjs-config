@@ -561,20 +561,39 @@ describe('the catalog validators', () => {
 		expect(parse(name, '3.5').success).toBe(false)
 	})
 
-	it('keeps the Discord webhook a pipeline secret, read at deploy only', () => {
-		expect(ENV.DISCORD_WEBHOOK_URL).toMatchObject({
-			owner: 'pipeline',
-			secret: true,
-			where: [
-				'deploy',
-			],
-		})
-		expect(
-			parse('DISCORD_WEBHOOK_URL', 'https://discord.com/api/webhooks/1/x')
-				.success,
-		).toBe(true)
-		expect(parse('DISCORD_WEBHOOK_URL', 'not a url').success).toBe(false)
-	})
+	it.each([
+		[
+			'DISCORD_WEBHOOK_ALERTS',
+			'infra',
+		],
+		[
+			'DISCORD_WEBHOOK_DEPLOYS',
+			'pipeline',
+		],
+		[
+			'DISCORD_WEBHOOK_PIPELINE',
+			'pipeline',
+		],
+		[
+			'DISCORD_WEBHOOK_PRODUCTION',
+			'pipeline',
+		],
+	] as const)(
+		'keeps %s a secret of the %s, read at deploy only',
+		(name, owner) => {
+			expect(ENV[name]).toMatchObject({
+				owner,
+				secret: true,
+				where: [
+					'deploy',
+				],
+			})
+			expect(parse(name, 'https://discord.com/api/webhooks/1/x').success).toBe(
+				true,
+			)
+			expect(parse(name, 'not a url').success).toBe(false)
+		},
+	)
 
 	it('keeps AWS_ENDPOINT_URL, the AWS SDK’s own emulator URL, to a developer machine', () => {
 		expect(ENV.AWS_ENDPOINT_URL.owner).toBe('aws')

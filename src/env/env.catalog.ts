@@ -418,9 +418,39 @@ export const ENV = {
 			'deploy',
 		],
 	},
-	DISCORD_WEBHOOK_URL: {
+	DISCORD_WEBHOOK_ALERTS: {
 		description:
-			'Discord webhook the Nightly and post-deploy alarms post to; read from SSM /<stage>/<project>/DISCORD_WEBHOOK_URL. A secret URL.',
+			'Discord webhook of #alerts: the AWS alarms, opening and back to OK; read from SSM /<stage>/<project>/DISCORD_WEBHOOK_ALERTS. A secret URL.',
+		owner: 'infra',
+		schema: z.string().url(),
+		secret: true,
+		where: [
+			'deploy',
+		],
+	},
+	DISCORD_WEBHOOK_DEPLOYS: {
+		description:
+			'Discord webhook of #deploys: a version waiting, published or rolled back; a GitHub repository secret. A secret URL.',
+		owner: 'pipeline',
+		schema: z.string().url(),
+		secret: true,
+		where: [
+			'deploy',
+		],
+	},
+	DISCORD_WEBHOOK_PIPELINE: {
+		description:
+			'Discord webhook of #pipeline: failed pull requests, main and the Nightly; a GitHub repository secret. A secret URL.',
+		owner: 'pipeline',
+		schema: z.string().url(),
+		secret: true,
+		where: [
+			'deploy',
+		],
+	},
+	DISCORD_WEBHOOK_PRODUCTION: {
+		description:
+			'Discord webhook of #production: a version, a rollback or a smoke that failed there; a GitHub repository secret. A secret URL.',
 		owner: 'pipeline',
 		schema: z.string().url(),
 		secret: true,
