@@ -567,6 +567,10 @@ describe('the catalog validators', () => {
 			'infra',
 		],
 		[
+			'DISCORD_WEBHOOK_BUDGET',
+			'infra',
+		],
+		[
 			'DISCORD_WEBHOOK_DEPLOYS',
 			'pipeline',
 		],

@@ -428,6 +428,16 @@ export const ENV = {
 			'deploy',
 		],
 	},
+	DISCORD_WEBHOOK_BUDGET: {
+		description:
+			'Discord webhook of #budget: what the AWS account spends; read from SSM /<project>/DISCORD_WEBHOOK_BUDGET, outside every stage. A secret URL.',
+		owner: 'infra',
+		schema: z.string().url(),
+		secret: true,
+		where: [
+			'deploy',
+		],
+	},
 	DISCORD_WEBHOOK_DEPLOYS: {
 		description:
 			'Discord webhook of #deploys: a version waiting, published or rolled back; a GitHub repository secret. A secret URL.',
